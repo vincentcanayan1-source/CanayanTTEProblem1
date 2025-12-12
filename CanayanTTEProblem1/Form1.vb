@@ -26,13 +26,19 @@ Public Class Form1
                     cmd.Parameters.AddWithValue("@title", TextBoxTrackTitle.Text)
                     cmd.Parameters.AddWithValue("@artist", TextBoxArtist.Text)
                     cmd.Parameters.AddWithValue("@genre", ComboBoxGenre.Text)
-                    cmd.Parameters.AddWithValue("@duration", TextBoxDuration.Text)
+                    cmd.Parameters.AddWithValue("@duration", Convert.ToInt32(TextBoxDuration.Text))
                     cmd.ExecuteNonQuery()
+                    TextBoxTrackTitle.Clear()
+                    TextBoxArtist.Clear()
+                    TextBoxDuration.Clear()
                     MessageBox.Show("Record Inserted Successfully")
                 End Using
             End Using
         Catch ex As Exception
             MsgBox(ex.Message)
+        Catch ex As FormatException
+            MessageBox.Show("please input a number on duration")
+
         End Try
 
     End Sub
@@ -65,6 +71,7 @@ Public Class Form1
                 ComboBoxGenre.Text = row.Cells("genre").Value.ToString()
                 TextBoxDuration.Text = row.Cells("duration").Value.ToString()
             End If
+
         Catch ex As Exception
             MsgBox(ex.Message)
         End Try
@@ -89,15 +96,19 @@ Public Class Form1
                     cmd.Parameters.AddWithValue("@title", TextBoxTrackTitle.Text)
                     cmd.Parameters.AddWithValue("@artist", TextBoxArtist.Text)
                     cmd.Parameters.AddWithValue("@genre", ComboBoxGenre.Text)
-                    cmd.Parameters.AddWithValue("@duration", TextBoxDuration.Text)
+                    cmd.Parameters.AddWithValue("@duration", Convert.ToInt32(TextBoxDuration.Text))
 
                     cmd.ExecuteNonQuery()
                     MessageBox.Show("Record Updated Successfully")
-
+                    TextBoxTrackTitle.Clear()
+                    TextBoxArtist.Clear()
+                    TextBoxDuration.Clear()
                 End Using
             End Using
         Catch ex As Exception
             MsgBox(ex.Message)
+        Catch ex As FormatException
+            MessageBox.Show("please input a number on duration")
         End Try
 
         LoadData()
@@ -123,7 +134,9 @@ Public Class Form1
 
                     MessageBox.Show("Record Deleted Successfully")
 
-
+                    TextBoxTrackTitle.Clear()
+                    TextBoxArtist.Clear()
+                    TextBoxDuration.Clear()
                 End Using
             End Using
         Catch ex As Exception
